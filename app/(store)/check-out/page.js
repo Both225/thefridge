@@ -1,12 +1,14 @@
-import Title from "@/app/_components/ui/Title";
-
-import CheckoutForm from "./_components/CheckoutForm";
-import OrderSummary from "./_components/OrderSummary";
 import { createClient } from "@/app/_lib/supabase/server";
 import { redirect } from "next/navigation";
 
+import CheckoutForm from "./_components/CheckoutForm";
+import OrderSummary from "./_components/OrderSummary";
+import { getOrders } from "@/app/_services/orders/ordersAction";
+
 async function CheckOutPage() {
   const supabase = await createClient();
+
+  const orders = await getOrders();
 
   const {
     data: { user },
@@ -19,8 +21,8 @@ async function CheckOutPage() {
 
   return (
     <>
-      <OrderSummary />
       <CheckoutForm />
+      <OrderSummary user={user} orders={orders} />
     </>
   );
 }

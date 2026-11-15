@@ -1,18 +1,70 @@
-import { Suspense } from "react";
+"use client";
 
-import Title from "@/app/_components/ui/Title";
+import { useSelector } from "react-redux";
+
+import { createOrder } from "@/app/_services/orders/ordersService";
+import { createOrderItem } from "@/app/_services/orderItem/orderItemService";
 
 import SummaryContainer from "./SummaryContainer";
-import Loading from "@/app/loading";
+import ButtonPlaceOrder from "./ButtonPlaceOrder";
 
-function OrderSummary() {
+function OrderSummary({ user }) {
+  const items = useSelector((state) => state.cart.cart) || [];
+
+  const form = useSelector((state) => state.form);
+
+  const { name, phone_number, address, city, district } = form;
+
+  const price = items.map((item) => item.price * item.quantity);
+
+  const subPrice = price.reduce((acc, cur) => {
+    return acc + cur;
+  }, 0);
+
+  const discount = items.reduce((acc, cur) => {
+    return (acc + (cur.price * cur.price_after_discount) / 100) * cur.quantity;
+  }, 0);
+
+  const delivery = 1;
+
+  const total_price = subPrice - (discount + delivery);
+
+  const { id: user_id } = user;
+
+  const summaryPrice = {
+    subPrice,
+    discount,
+    delivery,
+    total_price,
+  };
+
+  async function handleSubmit() {
+    const data = await createOrder({
+      user_id,
+      total_price: total_price.toFixed(2),
+      status: "pending",
+      name,
+      phone_number,
+      address,
+      city,
+      district,
+    });
+
+    const orderItems = items.map((item) => {
+      return {
+        product_id: item.id,
+        quantity: item.quantity,
+        order_id: data.id,
+      };
+    });
+
+    createOrderItem(orderItems);
+  }
+
   return (
-    <div className="space-y-4 bg-surface p-4 rounded-lg shadow-raised">
-      <Title text={"Order summary"} />
-
-      <Suspense fallback={<Loading />}>
-        <SummaryContainer />
-      </Suspense>
+    <div className="space-y-4">
+      <SummaryContainer items={items} price={summaryPrice} />
+      <ButtonPlaceOrder text={"Place order"} onClick={handleSubmit} />
     </div>
   );
 }
