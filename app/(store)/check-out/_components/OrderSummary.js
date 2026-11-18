@@ -1,6 +1,7 @@
 "use client";
 
 import { useSelector } from "react-redux";
+import { useRouter } from "next/navigation";
 
 import { createOrder } from "@/app/_services/orders/ordersService";
 import { createOrderItem } from "@/app/_services/orderItem/orderItemService";
@@ -9,6 +10,8 @@ import SummaryContainer from "./SummaryContainer";
 import ButtonPlaceOrder from "./ButtonPlaceOrder";
 
 function OrderSummary({ user }) {
+  const router = useRouter();
+
   const items = useSelector((state) => state.cart.cart) || [];
 
   const form = useSelector((state) => state.form);
@@ -59,6 +62,7 @@ function OrderSummary({ user }) {
     });
 
     createOrderItem(orderItems);
+    router.push("/complete");
   }
 
   return (
