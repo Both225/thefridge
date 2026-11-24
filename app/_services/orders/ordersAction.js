@@ -1,11 +1,28 @@
 import { createClient } from "@/app/_lib/supabase/server";
 
-export async function getOrders() {
+export async function getOrders(selectedDate) {
   const supabase = await createClient();
 
-  const { data: orders, error } = await supabase.from("orders").select("*");
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) return { orders: [] };
+
+  const start = new Date(`${selectedDate}T00:00:00`);
+  const end = new Date(start);
+
+  end.setDate(end.getDate() + 1);
+
+  const { data: orders, error } = await supabase
+    .from("orders")
+    .select("id,created_at")
+    .eq("user_id", user.id)
+    .gte("created_at", start.toISOString())
+    .lt("created_at", end.toISOString())
+    .order("created_at", { ascending: false });
 
   if (error) throw error;
 
-  return orders;
+  return { orders };
 }

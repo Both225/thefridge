@@ -6,7 +6,7 @@ import Providers from "../_redux/Providers";
 function StoreLayout({ children }) {
   return (
     <div
-      className={`min-h-full grid grid-rows-[min-content_1fr_min-content] grid-cols-1`}
+      className={`min-h-screen grid grid-rows-[min-content_1fr_min-content] grid-cols-1`}
     >
       <Providers>
         <Header />

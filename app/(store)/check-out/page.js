@@ -8,8 +8,6 @@ import { getOrders } from "@/app/_services/orders/ordersAction";
 async function CheckOutPage() {
   const supabase = await createClient();
 
-  const orders = await getOrders();
-
   const {
     data: { user },
     error,
@@ -22,7 +20,7 @@ async function CheckOutPage() {
   return (
     <>
       <CheckoutForm />
-      <OrderSummary user={user} orders={orders} />
+      <OrderSummary user={user} />
     </>
   );
 }
