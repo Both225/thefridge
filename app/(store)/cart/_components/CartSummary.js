@@ -7,19 +7,17 @@ import ButtonCheckOut from "./ButtonCheckOut";
 function CartSummary() {
   const items = useSelector((state) => state.cart.cart) || [];
 
-  const price = items.map((item) => item.price * item.quantity);
+  const price = items.map(
+    (item) => item.price * (1 - item.discount_percentage / 100) * item.quantity,
+  );
 
   const subPrice = price.reduce((acc, cur) => {
     return acc + cur;
   }, 0);
 
-  const discount = items.reduce((acc, cur) => {
-    return (acc + (cur.price * cur.price_after_discount) / 100) * cur.quantity;
-  }, 0);
-
   const delivery = 1;
 
-  const totalPrice = subPrice - (discount + delivery);
+  const totalPrice = subPrice + delivery;
 
   return (
     <>
@@ -29,10 +27,6 @@ function CartSummary() {
           <div className="w-full grid grid-cols-2 bg-surface p-4 rounded-lg shadow-raised gap-2 mb-4">
             <p>Price</p>
             <p className="justify-self-end">${subPrice}</p>
-            <p>Discount</p>
-            <p className="justify-self-end text-red-500">
-              -${discount.toFixed(2)}
-            </p>
             <p>Delivery</p>
             <p className="justify-self-end">${delivery}.00</p>
             <p>Total</p>

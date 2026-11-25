@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, useEffect } from "react";
 import dayjs from "dayjs";
 
 import { getOrders } from "@/app/_services/orders/ordersService";
@@ -41,9 +41,7 @@ function OrderedContainer({ initialOrders }) {
     <main className="space-y-4">
       <OrderCalendar onDateChange={setSelectedDate} />
 
-      <Suspense fallback={<Loading />}>
-        <OrderedList orders={orders} />
-      </Suspense>
+      <OrderedList orders={orders} />
     </main>
   );
 }

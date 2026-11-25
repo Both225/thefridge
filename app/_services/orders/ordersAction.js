@@ -26,3 +26,23 @@ export async function getOrders(selectedDate) {
 
   return { orders };
 }
+
+export async function getOrder(orderedId) {
+  const supabase = await createClient();
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) return null;
+
+  const { data: order, error } = await supabase
+    .from("orders")
+    .select("total_price")
+    .eq("id", orderedId)
+    .single();
+
+  if (error) throw error;
+
+  return { order };
+}

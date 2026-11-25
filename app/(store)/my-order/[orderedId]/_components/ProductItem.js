@@ -1,13 +1,17 @@
 import Image from "next/image";
 
-import canned from "../../../../../public/products/canned-tuna.jpg";
+function ProductItem({ item }) {
+  const { quantity, product_id, subtotal } = item;
 
-function ProductItem() {
+  const { name, image } = product_id;
+
+  console.log(item);
+
   return (
     <li className="bg-surface p-2 rounded-lg shadow-raised flex gap-4 items-center">
       <div className="relative w-25 h-25 rounded-md">
         <Image
-          src={canned}
+          src={image}
           alt=""
           className="object-cover"
           preload
@@ -16,9 +20,9 @@ function ProductItem() {
         />
       </div>
       <div className="">
-        <p className="font-medium">Canned tuna</p>
-        <p className="text-weak text-[1.4rem]">Quantity: 2</p>
-        <p className="font-medium text-primary">$24.00</p>
+        <p className="font-medium">{name}</p>
+        <p className="text-weak text-[1.4rem]">Quantity: {quantity}</p>
+        <p className="font-medium text-primary">${subtotal}</p>
       </div>
     </li>
   );

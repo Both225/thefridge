@@ -7,9 +7,10 @@ function SumProductPrice({ id }) {
 
   const item = products.find((product) => product.id === id);
 
-  const sumPrice = Number(item.price) * Number(item.quantity);
+  const subtotal =
+    item.price * (1 - item.discount_percentage / 100) * item.quantity;
 
-  return <p className="font-medium text-primary">${sumPrice.toFixed(2)}</p>;
+  return <p className="font-medium text-primary">${subtotal.toFixed(2)}</p>;
 }
 
 export default SumProductPrice;

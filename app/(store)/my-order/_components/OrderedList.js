@@ -1,6 +1,6 @@
 import OrderedItem from "./OrderedItem";
 
-async function OrderedList({ orders }) {
+function OrderedList({ orders }) {
   return (
     <ul className="flex flex-col gap-4">
       {orders.map((item) => (

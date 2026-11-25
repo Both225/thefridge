@@ -18,25 +18,22 @@ function OrderSummary({ user }) {
 
   const { name, phone_number, address, city, district } = form;
 
-  const price = items.map((item) => item.price * item.quantity);
+  const price = items.map(
+    (item) => item.price * (1 - item.discount_percentage / 100) * item.quantity,
+  );
 
   const subPrice = price.reduce((acc, cur) => {
     return acc + cur;
   }, 0);
 
-  const discount = items.reduce((acc, cur) => {
-    return (acc + (cur.price * cur.price_after_discount) / 100) * cur.quantity;
-  }, 0);
-
   const delivery = 1;
 
-  const total_price = subPrice - (discount + delivery);
+  const total_price = subPrice + delivery;
 
   const { id: user_id } = user;
 
   const summaryPrice = {
     subPrice,
-    discount,
     delivery,
     total_price,
   };
@@ -54,10 +51,14 @@ function OrderSummary({ user }) {
     });
 
     const orderItems = items.map((item) => {
+      const subtotal =
+        item.price * (1 - item.discount_percentage / 100) * item.quantity;
+
       return {
         product_id: item.id,
         quantity: item.quantity,
         order_id: data.id,
+        subtotal,
       };
     });
 
