@@ -27,7 +27,7 @@ function AuthInput({
       <input
         id={id}
         value={value}
-        onChange={(e) => onChange(e)}
+        onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         type={type}
         className="px-3 py-2 border-2 border-stroke-weak rounded-lg text-strong"

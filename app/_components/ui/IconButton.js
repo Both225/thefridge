@@ -9,6 +9,7 @@ import {
   X,
   ArrowLeft,
   Minus,
+  Pencil,
 } from "lucide-react";
 
 const icons = {
@@ -21,6 +22,7 @@ const icons = {
   back: ArrowLeft,
   heart: Heart,
   sub: Minus,
+  pencil: Pencil,
 };
 
 export default function IconButton({

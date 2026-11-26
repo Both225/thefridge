@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { connection } from "next/server";
 
 import ProductGrid from "./ProductGrid";
 import ProductHeader from "./ProductHeader";
@@ -7,17 +7,9 @@ import { getProducts } from "@/app/_services/productService";
 import { Suspense } from "react";
 import Loading from "@/app/loading";
 
-async function ProductContent({ productType }) {
-  const type = productType === "discount" && true;
-
-  const { products } = await getProducts({ page: 1, discount: type });
-
-  const showProducts = products.slice(1, 4);
-
-  return <ProductGrid products={showProducts} />;
-}
-
 async function ProductSection({ title }) {
+  await connection();
+
   return (
     <div className="space-y-4 flex flex-col">
       <ProductHeader title={title} />
@@ -32,3 +24,14 @@ async function ProductSection({ title }) {
 }
 
 export default ProductSection;
+
+async function ProductContent({ productType }) {
+  await connection();
+  const type = productType === "discount" && true;
+
+  const { products } = await getProducts({ page: 1, discount: type });
+
+  const showProducts = products.slice(1, 4);
+
+  return <ProductGrid products={showProducts} />;
+}

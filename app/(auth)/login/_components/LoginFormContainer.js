@@ -3,12 +3,12 @@
 import Link from "next/link";
 
 import { createClient } from "@/app/_lib/supabase/client";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 import AuthForm from "../../_components/AuthForm";
 import AuthInput from "../../_components/AuthInput";
 import LoginButton from "./LoginButton";
-import { useState } from "react";
-import { useRouter } from "next/navigation";
 
 function LoginFormContainer() {
   const router = useRouter();
@@ -63,11 +63,9 @@ function SignUpSection() {
   return (
     <p className="text-weak text-[1.4rem] text-center">
       Don&apos;t have account?{" "}
-      <span>
-        <Link href={""} className="text-primary underline">
-          Sign up
-        </Link>
-      </span>
+      <Link href={"/signup"} className="text-primary underline">
+        <span>Sign up</span>
+      </Link>
     </p>
   );
 }

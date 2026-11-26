@@ -1,8 +1,10 @@
+import { Suspense } from "react";
 import CategoryGrid from "../_components/product/CategoryGrid";
 import ProductSection from "../_components/product/ProductSection";
 import Collapse from "../_components/ui/Collapse";
 import Hero from "../_components/ui/Hero";
 import Title from "../_components/ui/Title";
+import Loading from "../loading";
 
 export default function Home() {
   return (
@@ -13,8 +15,13 @@ export default function Home() {
           <Title text={"Featured categories"} />
           <CategoryGrid />
         </div>
-        <ProductSection title={"Discount products"} productType={"discount"} />
-        <ProductSection title={"New products"} productType={"new-arrival"} />
+        <Suspense fallback={<Loading />}>
+          <ProductSection
+            title={"Discount products"}
+            productType={"discount"}
+          />
+          <ProductSection title={"New products"} productType={"new-arrival"} />
+        </Suspense>
         <div>
           <Title text={"Why choose the fridge"} />
           <CollapseContainer />

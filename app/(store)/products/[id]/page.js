@@ -1,5 +1,6 @@
 /* React or Next */
 import { Suspense } from "react";
+import { connection } from "next/server";
 
 /* Shared components */
 import ProductSection from "@/app/_components/product/ProductSection";
@@ -16,23 +17,22 @@ import WeightSelector from "./_components/WeightSelector";
 import CollapseContainer from "./_components/CollapseContainer";
 import FloatingAddToCart from "./_components/FloatingAddToCart";
 import ProductInfo from "./_components/ProductInfo";
+import AddButton from "./_components/AddButton";
 
 async function ProductDetail({ params }) {
-  const { id } = await params;
-
-  const product = await getProduct({ id });
-
   return (
     <>
       <Suspense fallback={<Loading />}>
-        <ProductInfo product={product} />
+        <ProductInfo params={params} />
       </Suspense>
 
       <WeightSelector items={weightItem} />
 
       <CollapseContainer />
 
-      <FloatingAddToCart product={product} />
+      <Suspense fallback={<Loading />}>
+        <AddButton params={params} />
+      </Suspense>
 
       <Suspense fallback={<Loading />}>
         <ProductSection title={"You may also like"} />

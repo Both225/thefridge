@@ -133,11 +133,11 @@ export default function MenuMobile() {
           <ul>
             <li>
               <Link
-                href={"wishlist"}
+                href={"/profile"}
                 onClick={closeSidebar}
                 className="flex items-center justify-between rounded-lg px-4 py-3 text-[1.6rem] transition-colors hover:bg-[#145A3A]/10 hover:text-[#145A3A]"
               >
-                Account
+                Profile
                 <ChevronRight size={18} />
               </Link>
             </li>

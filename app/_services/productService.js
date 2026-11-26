@@ -58,7 +58,7 @@ export async function getProducts({
   return { products, count };
 }
 
-export async function getProduct({ id }) {
+export async function getProduct(id) {
   const supabase = await createClient();
 
   const { data, error } = await supabase

@@ -1,9 +1,16 @@
+import { connection } from "next/server";
+
 import Image from "next/image";
 import Badge from "@/app/_components/ui/Badge";
-import IconButton from "@/app/_components/ui/IconButton";
 import BackButton from "./BackButton";
+import { getProduct } from "@/app/_services/productService";
 
-async function ProductInfo({ product }) {
+async function ProductInfo({ params }) {
+  await connection();
+  const { id } = await params;
+
+  const product = await getProduct(id);
+
   const { image, stock_quantity, name } = product;
 
   return (
