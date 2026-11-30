@@ -3,7 +3,7 @@
 import { DatePicker } from "antd";
 import dayjs from "dayjs";
 
-export default function OrderCalendar({ onDateChange }) {
+export default function OrderCalendar({ value, onDateChange }) {
   function handleDateChange(date) {
     if (!date) return;
 
@@ -14,7 +14,7 @@ export default function OrderCalendar({ onDateChange }) {
   return (
     <div className="w-full">
       <DatePicker
-        defaultValue={dayjs()}
+        value={dayjs(value)}
         onChange={handleDateChange}
         format="MMMM D, YYYY"
         allowClear={false}
