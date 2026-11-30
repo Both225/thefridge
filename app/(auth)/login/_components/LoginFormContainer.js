@@ -38,14 +38,14 @@ function LoginFormContainer() {
           value={email}
           label={"Email"}
           placeholder={"Email address"}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={setEmail}
         />
         <AuthInput
           value={password}
           label={"Password"}
           placeholder={"Password"}
           type="password"
-          onChange={(e) => setPassword(e.target.value)}
+          onChange={setPassword}
           hasLink={true}
         />
         <LoginButton text={"Login"} />

@@ -1,14 +1,26 @@
 import { createClient } from "@/app/_lib/supabase/server";
 import { redirect } from "next/navigation";
-import { getOrders } from "@/app/_services/orders/ordersAction";
-import { connection } from "next/server";
 
 import CheckoutForm from "./_components/CheckoutForm";
 import OrderSummary from "./_components/OrderSummary";
+import { connection } from "next/server";
+import { Suspense } from "react";
+import Loading from "@/app/loading";
 
 async function CheckOutPage() {
-  const supabase = await createClient();
+  return (
+    <Suspense fallback={<Loading />}>
+      <CheckoutContent />
+    </Suspense>
+  );
+}
+
+export default CheckOutPage;
+
+async function CheckoutContent() {
   await connection();
+
+  const supabase = await createClient();
 
   const {
     data: { user },
@@ -26,5 +38,3 @@ async function CheckOutPage() {
     </>
   );
 }
-
-export default CheckOutPage;

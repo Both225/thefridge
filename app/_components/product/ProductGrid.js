@@ -3,7 +3,7 @@ import ProductCard from "./ProductCard";
 function ProductGrid({ products }) {
   return (
     <div className="grid grid-cols-2 gap-x-3 gap-y-4">
-      {products.map((product) => (
+      {products?.map((product) => (
         <ProductCard key={product.id} product={product} />
       ))}
     </div>

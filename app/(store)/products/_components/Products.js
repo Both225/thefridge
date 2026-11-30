@@ -1,5 +1,3 @@
-import { connection } from "next/server";
-
 import { getProducts } from "@/app/_services/productService";
 import { PRODUCT_PER_PAGE } from "@/app/_util/util";
 
@@ -8,8 +6,6 @@ import PaginationWrapper from "./PaginationWrapper";
 import Loading from "@/app/loading";
 
 async function Products({ searchParams }) {
-  await connection();
-
   const params = await searchParams;
 
   const currentPage = params.page || 1;

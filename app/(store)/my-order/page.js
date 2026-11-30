@@ -6,8 +6,21 @@ import Loading from "@/app/loading";
 
 import Title from "@/app/_components/ui/Title";
 import OrderedContainer from "./_components/OrderedContainer";
+import { connection } from "next/server";
 
 async function MyOrderPage() {
+  return (
+    <Suspense fallback={<Loading />}>
+      <MyOrderContent />
+    </Suspense>
+  );
+}
+
+export default MyOrderPage;
+
+async function MyOrderContent() {
+  await connection();
+
   const today = dayjs().format("YYYY-MM-DD");
 
   const { orders } = await getOrders(today);
@@ -22,5 +35,3 @@ async function MyOrderPage() {
     </>
   );
 }
-
-export default MyOrderPage;
