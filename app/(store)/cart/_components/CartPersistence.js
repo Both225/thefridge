@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { setCart } from "../../_redux/features/cartSlice";
 
@@ -8,7 +8,7 @@ function CartPersistence() {
   const cart = useSelector((state) => state.cart.cart);
   const dispatch = useDispatch();
 
-  const [isHydrated, setIsHydrated] = useState(false);
+  const isHydratedRef = useRef(false);
 
   // Load cart from localStorage
   useEffect(() => {
@@ -22,15 +22,18 @@ function CartPersistence() {
       }
     }
 
-    setIsHydrated(true);
+    // Defer enabling persistence until after the initial mount commit finishes.
+    queueMicrotask(() => {
+      isHydratedRef.current = true;
+    });
   }, [dispatch]);
 
   // Save cart only after loading is complete
   useEffect(() => {
-    if (!isHydrated) return;
+    if (!isHydratedRef.current) return;
 
     localStorage.setItem("cart", JSON.stringify(cart));
-  }, [cart, isHydrated]);
+  }, [cart]);
 
   return null;
 }
