@@ -11,7 +11,7 @@ async function ProductInfo({ params }) {
   const { image, stock_quantity, name } = product;
 
   return (
-    <div className="relative">
+    <div className="relative space-y-2">
       <div className="relative h-100 w-full">
         <Image
           src={image}
@@ -23,10 +23,19 @@ async function ProductInfo({ params }) {
         />
       </div>
       <header className="space-y-2">
-        <Badge
-          text={stock_quantity > 0 ? "In stock" : "Out of stock"}
-          bgColour={"#d0eddb"}
-        />
+        {stock_quantity > 0 ? (
+          <Badge
+            text={"in stock"}
+            bgColour={"#d0eddb"}
+            textColour={"#145a3acc"}
+          />
+        ) : (
+          <Badge
+            text={"out of stock"}
+            bgColour={"#f8d7da"}
+            textColour={"#842029"}
+          />
+        )}
         <p className="text-[1.8rem] font-medium">{name}</p>
       </header>
       <BackButton />

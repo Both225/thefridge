@@ -10,6 +10,8 @@ export default function FloatingAddToCart({ product }) {
   const buttonRef = useRef(null);
   const [showFloating, setShowFloating] = useState(false);
 
+  const isInStock = product.stock_quantity > 0;
+
   const dispatch = useDispatch();
 
   function onAddToCart(product) {
@@ -36,23 +38,27 @@ export default function FloatingAddToCart({ product }) {
 
   return (
     <>
-      <div ref={buttonRef}>
-        <button
-          onClick={() => onAddToCart(product)}
-          className="w-full bg-primary py-2 rounded-lg cursor-pointer text-white"
-        >
-          Add to Cart
-        </button>
-      </div>
+      {isInStock && (
+        <>
+          <div ref={buttonRef}>
+            <button
+              onClick={() => onAddToCart(product)}
+              className="w-full bg-primary py-2 rounded-lg cursor-pointer text-white"
+            >
+              Add to Cart
+            </button>
+          </div>
 
-      {showFloating && (
-        <button
-          onClick={() => onAddToCart(product)}
-          aria-label="Add to cart"
-          className="fixed bottom-6 right-6 z-50 flex h-18 w-18 items-center justify-center rounded-full bg-primary text-white shadow-lg transition-transform hover:scale-105"
-        >
-          <ShoppingCart size={24} />
-        </button>
+          {showFloating && (
+            <button
+              onClick={() => onAddToCart(product)}
+              aria-label="Add to cart"
+              className="fixed bottom-6 right-6 z-50 flex h-18 w-18 items-center justify-center rounded-full bg-primary text-white shadow-lg transition-transform hover:scale-105"
+            >
+              <ShoppingCart size={24} />
+            </button>
+          )}
+        </>
       )}
     </>
   );

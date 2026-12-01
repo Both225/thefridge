@@ -26,8 +26,6 @@ async function ProductDetail({ params }) {
         <ProductInfo params={params} />
       </Suspense>
 
-      <WeightSelector items={weightItem} />
-
       <CollapseContainer />
 
       <Suspense fallback={<Loading />}>
