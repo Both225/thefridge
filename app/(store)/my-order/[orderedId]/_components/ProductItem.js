@@ -5,8 +5,6 @@ function ProductItem({ item }) {
 
   const { name, image } = product_id;
 
-  console.log(item);
-
   return (
     <li className="bg-surface p-2 rounded-lg shadow-raised flex gap-4 items-center">
       <div className="relative w-25 h-25 rounded-md">

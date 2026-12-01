@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import SmallBtnAddToCart from "@/app/(store)/cart/_components/SmallBtnAddToCart";
 import AddToWishlistButton from "./AddToWishlistButton";
+import Badge from "../ui/Badge";
 
 function ProductCard({ product }) {
   const {
@@ -14,7 +15,12 @@ function ProductCard({ product }) {
     discount,
     discount_percentage,
     price_after_discount,
+    stock_quantity,
+    category,
   } = product;
+
+  const productUnit =
+    ((category === "dairy" || category === "canned") && "/unit") || "/kg";
 
   return (
     <div className="w-[18rem] relative rounded-lg overflow-hidden bg-white shadow-raised">
@@ -35,7 +41,7 @@ function ProductCard({ product }) {
           )}
         </div>
       </Link>
-      <div className="p-3 space-y-6">
+      <div className="p-3 flex flex-col gap-y-4">
         <Link href={`/products/${id}`}>
           <div>
             <p className="font-medium">{name}</p>
@@ -50,16 +56,27 @@ function ProductCard({ product }) {
           {discount ? (
             <div className="flex items-end gap-2">
               <p className="font-semibold text-primary leading-none">
-                {price_after_discount}/kg
+                {price_after_discount}
+                {productUnit}
               </p>
               <p className="line-through text-[1.2rem] text-weak leading-none">
                 ${price}
               </p>
             </div>
           ) : (
-            <p className="font-semibold text-primary ">{price}/kg</p>
+            <p className="font-semibold text-primary ">
+              {price}
+              {productUnit}
+            </p>
           )}
-          <SmallBtnAddToCart product={product} />
+          {(stock_quantity > 0 && <SmallBtnAddToCart product={product} />) || (
+            <Badge
+              text={"out of stock"}
+              bgColour={"#f8d7da"}
+              textColour={"#842029"}
+              fontSize="10px"
+            />
+          )}
         </div>
       </div>
       <div className="absolute right-2 top-2">

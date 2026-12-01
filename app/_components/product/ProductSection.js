@@ -4,11 +4,11 @@ import Button from "../ui/Button";
 import { getProducts } from "@/app/_services/productService";
 import { Suspense } from "react";
 import Loading from "@/app/loading";
-import { createClient } from "@/app/_lib/supabase/server";
-
-import { cookies } from "next/headers";
+import { connection } from "next/server";
 
 async function ProductSection({ title }) {
+  await connection();
+
   return (
     <div className="space-y-4 flex flex-col">
       <ProductHeader title={title} />

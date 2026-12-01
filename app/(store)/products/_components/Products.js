@@ -4,8 +4,11 @@ import { PRODUCT_PER_PAGE } from "@/app/_util/util";
 import ProductList from "./ProductList";
 import PaginationWrapper from "./PaginationWrapper";
 import Loading from "@/app/loading";
+import { connection } from "next/server";
 
 async function Products({ searchParams }) {
+  await connection();
+
   const params = await searchParams;
 
   const currentPage = params.page || 1;

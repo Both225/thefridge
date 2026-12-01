@@ -17,7 +17,7 @@ export async function getProducts({
   const query = supabase
     .from("products")
     .select(
-      "id, name, description, alt, stock_quantity, price, discount, discount_percentage, price_after_discount, image",
+      "id, name, description, alt, stock_quantity, price, discount, discount_percentage, price_after_discount, image, category",
       { count: "exact" },
     );
 
@@ -64,7 +64,7 @@ export async function getProduct(id) {
   const { data, error } = await supabase
     .from("products")
     .select(
-      "id, name, description, alt, stock_quantity, price, discount, discount_percentage, price_after_discount, image",
+      "id, name, description, alt, stock_quantity, price, discount, discount_percentage, price_after_discount, image, category",
     )
     .eq("id", id)
     .single();

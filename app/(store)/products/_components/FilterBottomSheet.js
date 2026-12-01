@@ -7,8 +7,8 @@ const categories = [
   { value: "all", label: "All" },
   { value: "meat", label: "Meat" },
   { value: "fish-seafood", label: "Fish & Seafood" },
-  { value: "vegetable", label: "vegetables" },
-  { value: "fruit", label: "fruits" },
+  { value: "vegetable", label: "Vegetables" },
+  { value: "fruit", label: "Fruits" },
   { value: "dairy", label: "Dairy" },
   { value: "canned", label: "Canned Food" },
 ];
@@ -24,12 +24,20 @@ export default function FilterBottomSheet({ onApply, selectedFilters = {} }) {
   });
 
   function toggleCategory(category) {
-    setFilters((prev) => ({
-      ...prev,
-      categories: prev.categories.includes(category)
-        ? prev.categories.filter((item) => item !== category)
-        : [...prev.categories, category],
-    }));
+    setFilters((prev) => {
+      if (category === "all") {
+        return { ...prev, categories: [] };
+      }
+
+      const categories = prev.categories.filter((item) => item !== "all");
+
+      return {
+        ...prev,
+        categories: categories.includes(category)
+          ? categories.filter((item) => item !== category)
+          : [...categories, category],
+      };
+    });
   }
 
   function clearFilters() {
@@ -104,7 +112,11 @@ export default function FilterBottomSheet({ onApply, selectedFilters = {} }) {
                     >
                       <input
                         type="checkbox"
-                        checked={filters.categories.includes(category.value)}
+                        checked={
+                          category.value === "all"
+                            ? filters.categories.length === 0
+                            : filters.categories.includes(category.value)
+                        }
                         onChange={() => toggleCategory(category.value)}
                         className="size-4 accent-[#145A3A]"
                       />

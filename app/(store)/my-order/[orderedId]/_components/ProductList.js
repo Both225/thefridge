@@ -6,8 +6,6 @@ async function ProductList({ params }) {
 
   const { order } = await getOrderItems(orderedId);
 
-  console.log(order);
-
   return (
     <ul className="space-y-4">
       {order.map((item) => (

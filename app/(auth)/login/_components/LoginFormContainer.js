@@ -27,8 +27,6 @@ function LoginFormContainer() {
     });
 
     router.push("/");
-
-    console.log("Loggin User: ", data);
   }
 
   return (

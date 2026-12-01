@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import dayjs from "dayjs";
+import { format } from "date-fns";
 
 import { getOrders } from "@/app/_services/orders/ordersService";
 
@@ -11,7 +11,7 @@ import OrderedList from "./OrderedList";
 
 function OrderedContainer() {
   const [selectedDate, setSelectedDate] = useState(() =>
-    dayjs().format("YYYY-MM-DD"),
+    format(new Date(), "yyyy-MM-dd"),
   );
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);

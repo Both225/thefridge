@@ -47,7 +47,7 @@ export default function FloatingAddToCart({ product }) {
 
       {showFloating && (
         <button
-          onClick={onAddToCart}
+          onClick={() => onAddToCart(product)}
           aria-label="Add to cart"
           className="fixed bottom-6 right-6 z-50 flex h-18 w-18 items-center justify-center rounded-full bg-primary text-white shadow-lg transition-transform hover:scale-105"
         >

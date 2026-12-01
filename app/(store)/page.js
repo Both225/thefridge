@@ -5,8 +5,9 @@ import Collapse from "../_components/ui/Collapse";
 import Hero from "../_components/ui/Hero";
 import Title from "../_components/ui/Title";
 import Loading from "../loading";
+import { connection } from "next/server";
 
-export default function Home() {
+export default async function Home() {
   return (
     <>
       <Hero />

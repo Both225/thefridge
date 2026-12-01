@@ -25,7 +25,7 @@ function QuantityButton({ id }) {
       <IconButton
         iconName="sub"
         onClick={handleDecrease}
-        disabled={quantity <= 0}
+        disabled={quantity <= 1}
       />
       <p>{item.quantity}</p>
       <IconButton iconName="plus" onClick={handleIncrease} />

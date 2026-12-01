@@ -21,6 +21,7 @@
 
   /* badge colour */
   --color-badge-success: #d0eddb;
+  --color-badge-danger: #f8d7da;
 
   /* font family */
   --font-sans: "Inter", sans-serif;

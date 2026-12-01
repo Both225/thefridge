@@ -10,12 +10,25 @@ import Header from "./_components/Header";
 import Loading from "@/app/loading";
 import Products from "./_components/Products";
 import AutoProductCarousel from "../../_components/ui/AutoProductsCarousel";
+import { connection } from "next/server";
 
-function page({ searchParams }) {
+async function page({ searchParams }) {
+  return (
+    <Suspense>
+      <PageContent searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+export default page;
+
+async function PageContent({ searchParams }) {
+  await connection();
+
   return (
     <>
       <Suspense>
-        <Header />
+        <Header searchParams={searchParams} />
       </Suspense>
 
       <OperationBar />
@@ -34,5 +47,3 @@ function page({ searchParams }) {
     </>
   );
 }
-
-export default page;
