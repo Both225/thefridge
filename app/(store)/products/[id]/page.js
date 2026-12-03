@@ -6,20 +6,24 @@ import { connection } from "next/server";
 import ProductSection from "@/app/_components/product/ProductSection";
 import Loading from "@/app/loading";
 
-/* Data */
-import { weightItem } from "@/app/_lib/mockData";
-
-/* Service */
-import { getProduct } from "@/app/_services/productService";
-
 /* Page specific components */
-import WeightSelector from "./_components/WeightSelector";
 import CollapseContainer from "./_components/CollapseContainer";
-import FloatingAddToCart from "./_components/FloatingAddToCart";
 import ProductInfo from "./_components/ProductInfo";
 import AddButton from "./_components/AddButton";
 
 async function ProductDetail({ params }) {
+  return (
+    <Suspense>
+      <ProductDetailContent params={params} />
+    </Suspense>
+  );
+}
+
+export default ProductDetail;
+
+async function ProductDetailContent({ params }) {
+  await connection();
+
   return (
     <>
       <Suspense fallback={<Loading />}>
@@ -39,5 +43,3 @@ async function ProductDetail({ params }) {
     </>
   );
 }
-
-export default ProductDetail;

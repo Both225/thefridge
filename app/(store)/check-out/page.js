@@ -1,11 +1,15 @@
 import { createClient } from "@/app/_lib/supabase/server";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
+import { Suspense } from "react";
+
+import Title from "@/app/_components/ui/Title";
 
 import CheckoutForm from "./_components/CheckoutForm";
 import OrderSummary from "./_components/OrderSummary";
-import { connection } from "next/server";
-import { Suspense } from "react";
+import LocationContainer from "./_components/_location/LocationContainer";
 import Loading from "@/app/loading";
+import ButtonPlaceOrder from "./_components/ButtonPlaceOrder";
 
 async function CheckOutPage() {
   return (
@@ -33,8 +37,12 @@ async function CheckoutContent() {
 
   return (
     <>
-      <CheckoutForm />
-      <OrderSummary user={user} />
+      <Title text={"Your order"} />
+      <CheckoutForm id={"checkout-form"} />
+      <Title text={"Delivery location"} />
+      <LocationContainer />
+      <OrderSummary user={user} form={"checkout-form"} />
+      <ButtonPlaceOrder text={"Place order"} form={"checkout-form"} />
     </>
   );
 }

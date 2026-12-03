@@ -9,7 +9,7 @@ import { createOrderItem } from "@/app/_services/orderItem/orderItemService";
 import SummaryContainer from "./SummaryContainer";
 import ButtonPlaceOrder from "./ButtonPlaceOrder";
 
-function OrderSummary({ user }) {
+function OrderSummary({ user, formId }) {
   const router = useRouter();
 
   const items = useSelector((state) => state.cart.cart) || [];
@@ -69,7 +69,11 @@ function OrderSummary({ user }) {
   return (
     <div className="space-y-4">
       <SummaryContainer items={items} price={summaryPrice} />
-      <ButtonPlaceOrder text={"Place order"} onClick={handleSubmit} />
+      {/* <ButtonPlaceOrder
+        text={"Place order"}
+        onClick={handleSubmit}
+        form={formId}
+      /> */}
     </div>
   );
 }

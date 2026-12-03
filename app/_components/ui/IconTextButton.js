@@ -1,11 +1,17 @@
 "use client";
 
-import { ShoppingCart, SlidersHorizontal, ArrowUpDown } from "lucide-react";
+import {
+  ShoppingCart,
+  SlidersHorizontal,
+  ArrowUpDown,
+  MapPin,
+} from "lucide-react";
 
 const icons = {
   shoppingCart: ShoppingCart,
   filter: SlidersHorizontal,
   sortBy: ArrowUpDown,
+  mapPin: MapPin,
 };
 
 export default function IconTextButton({
