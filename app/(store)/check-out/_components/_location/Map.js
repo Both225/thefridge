@@ -1,36 +1,16 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import { MapContainer, TileLayer } from "react-leaflet";
-
-import { getAddress } from "@/app/_services/map/mapService";
 
 import LocationMarker from "./LocationMarker";
 
-function Map() {
-  const [position, setPosition] = useState("");
-  const [address, setAddress] = useState("");
-
+function Map({ position, setPosition }) {
   const defaultPosition = [11.5564, 104.9282];
-
-  useEffect(() => {
-    async function fetchAddress() {
-      const addressName = await getAddress(position.lat, position.lng);
-
-      setAddress(addressName);
-    }
-
-    if (position) {
-      fetchAddress();
-    }
-  }, [position.lat, position.lng, position]);
 
   return (
     <div>
       <MapContainer
         center={defaultPosition}
         zoom={14}
-        style={{ height: "40rem", width: "100%" }}
+        style={{ height: "30rem", width: "100%" }}
       >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -38,11 +18,6 @@ function Map() {
         />
         <LocationMarker position={position} setPosition={setPosition} />
       </MapContainer>
-      {position && (
-        <div>
-          <p>{address}</p>
-        </div>
-      )}
     </div>
   );
 }

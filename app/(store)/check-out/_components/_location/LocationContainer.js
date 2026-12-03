@@ -1,28 +1,37 @@
-import { Suspense } from "react";
+"use client";
 
-import IconTextButton from "@/app/_components/ui/IconTextButton";
+import { Suspense, useEffect, useState } from "react";
 
-import MapWrapper from "./MapWrapper";
+import MapContainer from "./MapContainer";
+import GetAddressBtn from "./GetAddressBtn";
+import { getAddress } from "@/app/_services/map/mapService";
 
 function LocationContainer() {
+  const [position, setPosition] = useState(null);
+  const [address, setAddress] = useState("");
+
+  useEffect(() => {
+    async function fetchAddress() {
+      const addressName = await getAddress(position?.lat, position?.lng);
+
+      setAddress(addressName);
+    }
+
+    if (position) {
+      fetchAddress();
+    }
+  }, [position]);
+
   return (
     <div className="p-6 bg-surface shadow-raised rounded-lg gap-4 flex flex-col">
-      <IconTextButton text={"Use my current location"} iconName={"mapPin"} />
+      <GetAddressBtn setPosition={setPosition} />
       <p className="text-center">OR</p>
-      <MapContainer />
+      <Suspense>
+        <MapContainer position={position} setPosition={setPosition} />
+      </Suspense>
+      <p>{address}</p>
     </div>
   );
 }
 
 export default LocationContainer;
-
-function MapContainer() {
-  return (
-    <div>
-      <p className="">Provide your location address</p>
-      <Suspense>
-        <MapWrapper />
-      </Suspense>
-    </div>
-  );
-}

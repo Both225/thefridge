@@ -7,6 +7,6 @@ const Map = dynamic(() => import("./Map"), {
   loading: () => <p>Loading map...</p>,
 });
 
-export default function MapWrapper() {
-  return <Map />;
+export default function MapWrapper({ position, setPosition }) {
+  return <Map position={position} setPosition={setPosition} />;
 }
