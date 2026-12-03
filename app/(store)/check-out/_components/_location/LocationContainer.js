@@ -2,7 +2,7 @@ import { Suspense } from "react";
 
 import IconTextButton from "@/app/_components/ui/IconTextButton";
 
-import Map from "./Map";
+import MapWrapper from "./MapWrapper";
 
 function LocationContainer() {
   return (
@@ -21,7 +21,7 @@ function MapContainer() {
     <div>
       <p className="">Provide your location address</p>
       <Suspense>
-        <Map />
+        <MapWrapper />
       </Suspense>
     </div>
   );
