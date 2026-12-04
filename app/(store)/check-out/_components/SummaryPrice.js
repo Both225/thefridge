@@ -1,7 +1,7 @@
 import Title from "@/app/_components/ui/Title";
 
 function SummaryPrice({ price }) {
-  const { subPrice, delivery, total_price } = price;
+  const { subPrice, delivery, totalPrice } = price;
 
   return (
     <div className="bg-surface p-4 rounded-lg shadow-raised">
@@ -13,7 +13,7 @@ function SummaryPrice({ price }) {
         <p className="justify-self-end">${delivery}.00</p>
         <p>Total</p>
         <p className="justify-self-end text-primary font-medium">
-          ${total_price.toFixed(2)}
+          ${totalPrice.toFixed(2)}
         </p>
       </div>
     </div>

@@ -6,9 +6,8 @@ import MapContainer from "./MapContainer";
 import GetAddressBtn from "./GetAddressBtn";
 import { getAddress } from "@/app/_services/map/mapService";
 
-function LocationContainer() {
+function LocationContainer({ address, setAddress }) {
   const [position, setPosition] = useState(null);
-  const [address, setAddress] = useState("");
 
   useEffect(() => {
     async function fetchAddress() {
@@ -29,6 +28,7 @@ function LocationContainer() {
       <Suspense>
         <MapContainer position={position} setPosition={setPosition} />
       </Suspense>
+      <p>Your location</p>
       <p>{address}</p>
     </div>
   );

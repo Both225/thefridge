@@ -1,3 +1,5 @@
+"use server";
+
 import { createClient } from "@/app/_lib/supabase/server";
 
 export async function getOrders(selectedDate) {
@@ -45,4 +47,34 @@ export async function getOrder(orderedId) {
   if (error) throw error;
 
   return { order };
+}
+
+export async function createOrder({
+  name,
+  phone_number,
+  delivery_instruction,
+  address,
+  total_price,
+}) {
+  const supabase = await createClient();
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) return null;
+
+  const { data, error } = await supabase
+    .from("orders")
+    .insert([
+      { name, phone_number, delivery_instruction, address, total_price },
+    ])
+    .select("id")
+    .single();
+
+  if (error) throw error;
+
+  const orderId = data.id;
+
+  return { orderId };
 }

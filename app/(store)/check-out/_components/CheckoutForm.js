@@ -6,8 +6,10 @@ import { useState, useEffect } from "react";
 import { getProfile } from "@/app/_services/profile/profileService";
 import { Switch } from "antd";
 import { useForm } from "react-hook-form";
+import { createOrder } from "@/app/_services/orders/ordersAction";
+import { createOrderItem } from "@/app/_services/orderItem/orderItemAction";
 
-function CheckoutForm({ id }) {
+function CheckoutForm({ id, address, totalPrice, items }) {
   const [isSwitch, setIsSwitch] = useState(false);
 
   const {
@@ -22,8 +24,20 @@ function CheckoutForm({ id }) {
     setIsSwitch(!isSwitch);
   }
 
-  function onSubmit(data) {
-    console.log(data);
+  async function onSubmit(data) {
+    const { name, phone_number, delivery_instruction } = data;
+
+    const { orderId } = await createOrder({
+      name,
+      phone_number,
+      delivery_instruction,
+      address,
+      total_price: totalPrice,
+    });
+
+    await createOrderItem({ orderId, items });
+
+    console.log("Order create successfully");
   }
 
   useEffect(() => {
@@ -82,41 +96,3 @@ function CheckoutForm({ id }) {
 }
 
 export default CheckoutForm;
-
-// function handleChange(e) {
-//   const { name, value } = e.target;
-
-//   dispatch(updateField({ field: name, value }));
-// }
-
-//  <InputField
-//           name={"name"}
-//           label={"Name"}
-//           onChange={handleChange}
-//           placeholder={"Name"}
-//         />
-//         <InputField
-//           name={"phone_number"}
-//           label={"Phone number"}
-//           onChange={handleChange}
-//           placeholder={"Phone number"}
-//           type="number"
-//         />
-//         <InputField
-//           name={"address"}
-//           label={"Address"}
-//           onChange={handleChange}
-//           placeholder={"Address (area and street)"}
-//         />
-//         <div className="flex gap-4">
-//           <FormSelect
-//             options={cityOptions}
-//             name={"city"}
-//             placeholder={"Select city"}
-//           />
-//           <FormSelect
-//             options={districtOptions}
-//             name={"district"}
-//             placeholder={"Select district"}
-//           />
-//         </div>
