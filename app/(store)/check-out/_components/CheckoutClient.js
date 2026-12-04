@@ -33,8 +33,6 @@ function CheckoutClient({ user }) {
     totalPrice,
   };
 
-  console.log(items);
-
   return (
     <>
       <Title text={"Your order"} />
@@ -47,7 +45,9 @@ function CheckoutClient({ user }) {
       <Title text={"Delivery location"} />
       <LocationContainer address={address} setAddress={setAddress} />
       <OrderSummary user={user} summaryPrice={summaryPrice} items={items} />
-      <ButtonPlaceOrder text={"Place order"} form={"checkout-form"} />
+      {items.length > 0 && (
+        <ButtonPlaceOrder text={"Place order"} form={"checkout-form"} />
+      )}
     </>
   );
 }

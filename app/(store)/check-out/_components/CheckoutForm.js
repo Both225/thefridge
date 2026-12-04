@@ -2,6 +2,7 @@
 "use no memo";
 
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 import { getProfile } from "@/app/_services/profile/profileService";
 import { Switch } from "antd";
@@ -10,6 +11,8 @@ import { createOrder } from "@/app/_services/orders/ordersAction";
 import { createOrderItem } from "@/app/_services/orderItem/orderItemAction";
 
 function CheckoutForm({ id, address, totalPrice, items }) {
+  const router = useRouter();
+
   const [isSwitch, setIsSwitch] = useState(false);
 
   const {
@@ -37,7 +40,7 @@ function CheckoutForm({ id, address, totalPrice, items }) {
 
     await createOrderItem({ orderId, items });
 
-    console.log("Order create successfully");
+    router.push("/complete");
   }
 
   useEffect(() => {
