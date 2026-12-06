@@ -13,6 +13,8 @@ import ButtonPlaceOrder from "./ButtonPlaceOrder";
 function CheckoutClient({ user }) {
   const [address, setAddress] = useState("");
 
+  const user_id = user.id;
+
   const items = useSelector((state) => state.cart.cart) || [];
 
   const subPrice = items?.map(
@@ -28,7 +30,7 @@ function CheckoutClient({ user }) {
   const totalPrice = totalItemPrice + delivery;
 
   const summaryPrice = {
-    subPrice,
+    totalItemPrice,
     delivery,
     totalPrice,
   };
@@ -41,6 +43,7 @@ function CheckoutClient({ user }) {
         totalPrice={totalPrice}
         address={address}
         items={items}
+        userId={user_id}
       />
       <Title text={"Delivery location"} />
       <LocationContainer address={address} setAddress={setAddress} />

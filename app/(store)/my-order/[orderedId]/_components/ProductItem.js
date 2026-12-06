@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 function ProductItem({ item }) {
-  const { quantity, product_id, subtotal } = item;
+  const { quantity, product_id, total_price } = item;
 
   const { name, image } = product_id;
 
@@ -20,7 +20,7 @@ function ProductItem({ item }) {
       <div className="">
         <p className="font-medium">{name}</p>
         <p className="text-weak text-[1.4rem]">Quantity: {quantity}</p>
-        <p className="font-medium text-primary">${subtotal}</p>
+        <p className="font-medium text-primary">${total_price}</p>
       </div>
     </li>
   );

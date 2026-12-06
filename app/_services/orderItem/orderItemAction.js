@@ -13,8 +13,8 @@ export async function getOrderItems(orderedId) {
 
   const { data: order, error } = await supabase
     .from("order_items")
-    .select("id,product_id(name,image),quantity,subtotal")
-    .eq("order_id", orderedId);
+    .select("id,product_id(name,image),quantity,total_price")
+    .eq("order_id", Number(orderedId));
 
   if (error) throw error;
 

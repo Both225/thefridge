@@ -55,6 +55,7 @@ export async function createOrder({
   delivery_instruction,
   address,
   total_price,
+  user_id,
 }) {
   const supabase = await createClient();
 
@@ -67,7 +68,14 @@ export async function createOrder({
   const { data, error } = await supabase
     .from("orders")
     .insert([
-      { name, phone_number, delivery_instruction, address, total_price },
+      {
+        name,
+        phone_number,
+        delivery_instruction,
+        address,
+        total_price,
+        user_id,
+      },
     ])
     .select("id")
     .single();

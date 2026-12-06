@@ -10,18 +10,12 @@ import { useForm } from "react-hook-form";
 import { createOrder } from "@/app/_services/orders/ordersAction";
 import { createOrderItem } from "@/app/_services/orderItem/orderItemAction";
 
-function CheckoutForm({ id, address, totalPrice, items }) {
+function CheckoutForm({ id, address, totalPrice, items, userId }) {
   const router = useRouter();
 
   const [isSwitch, setIsSwitch] = useState(false);
 
-  const {
-    register,
-    handleSubmit,
-    formState: { error },
-    reset,
-    getValues,
-  } = useForm();
+  const { register, handleSubmit, reset, getValues } = useForm();
 
   async function onExistingProfile() {
     setIsSwitch(!isSwitch);
@@ -31,6 +25,7 @@ function CheckoutForm({ id, address, totalPrice, items }) {
     const { name, phone_number, delivery_instruction } = data;
 
     const { orderId } = await createOrder({
+      user_id: userId,
       name,
       phone_number,
       delivery_instruction,

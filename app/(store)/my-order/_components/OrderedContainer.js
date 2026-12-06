@@ -5,8 +5,9 @@ import { format } from "date-fns";
 
 import { getOrders } from "@/app/_services/orders/ordersService";
 
-import OrderCalendar from "./OrderCalendar";
 import Loading from "@/app/loading";
+
+import OrderCalendar from "./OrderCalendar";
 import OrderedList from "./OrderedList";
 
 function OrderedContainer() {
@@ -17,29 +18,20 @@ function OrderedContainer() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!selectedDate) return;
-
-    let cancelled = false;
-
     async function fetchOrders() {
       setLoading(true);
 
       try {
         const { orders } = await getOrders(selectedDate);
-        if (!cancelled) setOrders(orders || []);
+        setOrders(orders);
       } catch (error) {
         console.error("Failed to fetch orders:", error);
-        if (!cancelled) setOrders([]);
       } finally {
-        if (!cancelled) setLoading(false);
+        setLoading(false);
       }
     }
 
     fetchOrders();
-
-    return () => {
-      cancelled = true;
-    };
   }, [selectedDate]);
 
   return (
