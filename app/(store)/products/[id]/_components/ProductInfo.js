@@ -12,7 +12,7 @@ async function ProductInfo({ params }) {
 
   return (
     <div className="relative space-y-2">
-      <div className="relative h-100 w-full">
+      <div className="relative h-100 sm:h-140 w-full">
         <Image
           src={image}
           alt="Fresh Beef"
