@@ -19,13 +19,25 @@ const categories = [
     image: "/products/fresh-tomatoes.jpg",
   },
   { value: "dairy", label: "Dairy", image: "/products/fresh-milk.jfif" },
+  {
+    value: "canned-1",
+    label: "Canned tuna",
+    image: "/products/canned-tuna.jpg",
+  },
+  {
+    value: "vegetable-1",
+    label: "Vegetables",
+    image: "/products/fresh-tomatoes.jpg",
+  },
 ];
 
 function CategoryGrid() {
   return (
-    <div className="grid grid-cols-3 gap-x-2 gap-y-6">
-      {categories.map((item) => (
-        <CategoryCard key={item.value} item={item} />
+    <div className="grid grid-cols-3 sm:grid-cols-4 gap-x-4 gap-y-6 sm:gap-x-8 sm:gap-y-8">
+      {categories.map((item, i) => (
+        <div key={item.value} className={i >= 6 ? "hidden sm:block" : ""}>
+          <CategoryCard item={item} />
+        </div>
       ))}
     </div>
   );

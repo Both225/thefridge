@@ -4,7 +4,7 @@ import hero from "../../../public/images/hero-portrait.png";
 
 function Hero() {
   return (
-    <section className="relative isolate min-h-[48rem] overflow-hidden rounded-2xl ">
+    <section className="relative isolate min-h-[48rem] sm:man-h-[40rem] overflow-hidden rounded-2xl ">
       {/* Background image */}
       <Image
         src={hero}
@@ -20,15 +20,15 @@ function Hero() {
 
       {/* Hero content */}
       <div className="relative z-10 flex min-h-[48rem] flex-col items-start justify-center p-6 text-white sm:p-10">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-green-200">
+        <p className="mb-3 text-xs sm:text-[1.4rem] font-semibold uppercase tracking-[0.2em] text-green-200">
           Fresh food. Better living.
         </p>
 
-        <h1 className="max-w-[32rem] text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
+        <h1 className="max-w-[32rem] sm:max-w-[42rem] text-4xl font-bold leading-tight tracking-tight sm:text-[3.2rem] ">
           Quality Groceries Delivered to Your Doorstep
         </h1>
 
-        <p className="mt-4 max-w-[28rem] text-base leading-relaxed text-white/90">
+        <p className="mt-4 max-w-[28rem] sm:max-w-[38rem] text-base leading-relaxed text-white/90">
           From fresh produce to daily essentials, TheFridge brings you quality
           groceries, anytime, anywhere.
         </p>

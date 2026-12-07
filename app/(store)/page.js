@@ -1,11 +1,12 @@
 import { Suspense } from "react";
 import CategoryGrid from "../_components/product/CategoryGrid";
 import ProductSection from "../_components/product/ProductSection";
-import Collapse from "../_components/ui/Collapse";
+
 import Hero from "../_components/ui/Hero";
 import Title from "../_components/ui/Title";
 import Loading from "../loading";
-import { connection } from "next/server";
+
+import CollapseContainer from "../_components/ui/CollapseContainer";
 
 export default async function Home() {
   return (
@@ -29,21 +30,5 @@ export default async function Home() {
         </div>
       </div>
     </>
-  );
-}
-
-function CollapseContainer() {
-  return (
-    <div>
-      <Collapse title={"Security"}>
-        <p>Testing</p>
-      </Collapse>
-      <Collapse title={"Delivery"}>
-        <p>Testing</p>
-      </Collapse>
-      <Collapse title={"Review"}>
-        <p>Testing</p>
-      </Collapse>
-    </div>
   );
 }

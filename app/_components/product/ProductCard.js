@@ -23,7 +23,7 @@ function ProductCard({ product }) {
     ((category === "dairy" || category === "canned") && "/unit") || "/kg";
 
   return (
-    <div className="w-[18rem] relative rounded-lg overflow-hidden bg-white shadow-raised">
+    <div className="w-full relative rounded-lg overflow-hidden bg-white shadow-raised">
       <Link href={`/products/${id}`}>
         <div className="relative aspect-square w-full h-60">
           <Image
@@ -46,7 +46,7 @@ function ProductCard({ product }) {
           <div>
             <p className="font-medium">{name}</p>
             <p className="text-weak text-[1.2rem] leading-tight">
-              {description.length > 35
+              {description?.length > 35
                 ? `${description.slice(0, 35)}...`
                 : description}
             </p>

@@ -6,7 +6,7 @@ function CategoryCard({ item }) {
 
   return (
     <Link href={`/products?category=${item.value}`}>
-      <div className="relative w-44 h-48 rounded-lg shadow-raised overflow-hidden">
+      <div className="relative w-full h-48 sm:h-64 rounded-lg shadow-raised overflow-hidden">
         <Image
           src={image}
           alt={label}
@@ -15,7 +15,7 @@ function CategoryCard({ item }) {
           className="object-cover"
         />
         <div className="absolute inset-0 z-0 bg-linear-to-t from-black/85 via-black/30 to-black/20" />
-        <p className="absolute text-[1.4rem] text-white left-2 bottom-2 z-10">
+        <p className="absolute text-[1.4rem] sm:text-[1.6rem] text-white left-2 bottom-2 z-10">
           {label}
         </p>
       </div>

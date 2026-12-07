@@ -29,7 +29,5 @@ async function ProductContent({ productType }) {
 
   const { products } = await getProducts({ page: 1, discount: type });
 
-  const showProducts = products.slice(1, 4);
-
-  return <ProductGrid products={showProducts} />;
+  return <ProductGrid products={products} />;
 }
