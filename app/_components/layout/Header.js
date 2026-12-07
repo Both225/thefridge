@@ -6,7 +6,7 @@ import HeaderSearch from "../ui/HeaderSearch";
 
 function Header() {
   return (
-    <div className="bg-primary w-full flex justify-between items-center p-4 text-white">
+    <div className="bg-primary w-full flex justify-between items-center p-4 sm:px-[3.2rem] text-white">
       <MenuMobile />
       <Logo />
       <div className="space-x-2">

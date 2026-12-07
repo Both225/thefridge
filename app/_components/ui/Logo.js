@@ -1,7 +1,7 @@
 function Logo({ colour = false }) {
   return (
     <p
-      className={`text-[1.8rem] font-medium tracking-wide ${colour && "text-primary"}`}
+      className={`text-[1.8rem] sm:text-[2rem] font-medium tracking-wide ${colour && "text-primary"}`}
     >
       TheFridge
     </p>

@@ -10,7 +10,9 @@ function StoreLayout({ children }) {
     >
       <Providers>
         <Header />
-        <main className="h-full space-y-8 my-8 px-4">{children}</main>
+        <main className="h-full space-y-8 my-8 px-4 sm:px-[3.2rem]">
+          {children}
+        </main>
         <Footer />
         <ToastProvider />
       </Providers>

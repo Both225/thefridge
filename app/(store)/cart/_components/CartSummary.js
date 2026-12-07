@@ -23,7 +23,7 @@ function CartSummary() {
     <>
       {items.length > 0 && (
         <div>
-          <p className="font-medium mb-4">Cart summary</p>
+          <p className="font-medium mb-4 sm:text-[1.8rem]">Cart summary</p>
           <div className="w-full grid grid-cols-2 bg-surface p-4 rounded-lg shadow-raised gap-2 mb-4">
             <p>Price</p>
             <p className="justify-self-end">${subPrice.toFixed(2)}</p>
