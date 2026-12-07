@@ -17,7 +17,7 @@ function Item({ product }) {
   } = product;
 
   return (
-    <div className="w-[18rem] relative rounded-lg overflow-hidden bg-white shadow-raised">
+    <div className="w-[18rem] sm:w-full relative rounded-lg overflow-hidden bg-white shadow-raised">
       <Link href={`/products/${id}`}>
         <div className="relative aspect-square w-full h-60">
           <Image

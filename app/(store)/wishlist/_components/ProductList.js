@@ -16,7 +16,7 @@ function ProductList() {
     );
 
   return (
-    <div className="grid grid-cols-2 gap-x-3 gap-y-4">
+    <div className="grid grid-cols-2 sm:grid-cols-4 grid-rows-1 gap-x-3 gap-y-4 sm:gap-6">
       {products?.map((product) => (
         <Item key={product.id} product={product} />
       ))}
