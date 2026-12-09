@@ -41,7 +41,7 @@ async function ProductInfo({ params }) {
         )}
         <div className="sm:flex-1">
           <p className="text-[1.8rem] sm:text-[2rem] font-medium">{name}</p>
-          <p className="text-[1.4rem] sm:text-[1.6rem] font-normal text-weak">
+          <p className="text-[1.6rem] sm:text-[1.6rem] font-normal text-weak">
             {description}
           </p>
         </div>
