@@ -40,10 +40,13 @@ export default function FloatingAddToCart({ product }) {
     <>
       {isInStock && (
         <>
-          <div ref={buttonRef} className="sm:flex justify-center">
+          <div
+            ref={buttonRef}
+            className="sm:mx-auto sm:w-[50rem] lg:w-[80rem] sm:flex sm:justify-center"
+          >
             <button
               onClick={() => onAddToCart(product)}
-              className="w-full sm:w-[80%] bg-primary py-2 rounded-lg cursor-pointer text-white"
+              className="w-full sm:w-[80%] sm:mx-auto bg-primary py-2 rounded-lg cursor-pointer text-white"
             >
               Add to Cart
             </button>

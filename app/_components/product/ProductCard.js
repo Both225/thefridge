@@ -25,7 +25,7 @@ function ProductCard({ product }) {
   return (
     <div className="w-full relative rounded-lg overflow-hidden bg-white shadow-raised">
       <Link href={`/products/${id}`}>
-        <div className="relative aspect-square w-full h-60">
+        <div className="relative aspect-square w-full h-60 lg:h-82">
           <Image
             src={image}
             alt={alt || name}

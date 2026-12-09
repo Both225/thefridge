@@ -8,7 +8,7 @@ import Loading from "@/app/loading";
 
 /* Page specific components */
 import CollapseContainer from "./_components/CollapseContainer";
-import ProductInfo from "./_components/ProductInfo";
+import ProductInfo from "./_components/productDetail/ProductInfo";
 import AddButton from "./_components/AddButton";
 
 async function ProductDetail({ params }) {
@@ -30,11 +30,11 @@ async function ProductDetailContent({ params }) {
         <ProductInfo params={params} />
       </Suspense>
 
-      <CollapseContainer />
-
       <Suspense fallback={<Loading />}>
         <AddButton params={params} />
       </Suspense>
+
+      <CollapseContainer />
 
       <Suspense fallback={<Loading />}>
         <ProductSection title={"You may also like"} />

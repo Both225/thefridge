@@ -6,7 +6,7 @@ function CategoryCard({ item }) {
 
   return (
     <Link href={`/products?category=${item.value}`}>
-      <div className="relative w-full h-48 sm:h-64 rounded-lg shadow-raised overflow-hidden">
+      <div className="relative w-full h-48 sm:h-64 lg:h-76 rounded-lg shadow-raised overflow-hidden">
         <Image
           src={image}
           alt={label}

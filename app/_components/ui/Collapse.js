@@ -25,7 +25,9 @@ export default function Collapse({ title, children, defaultOpen = false }) {
       </button>
 
       {isOpen && (
-        <div className="pb-4 text-[1.4rem] text-gray-600">{children}</div>
+        <div className="pb-4 text-[1.4rem] sm:text-[1.6rem] text-gray-600">
+          {children}
+        </div>
       )}
     </div>
   );
