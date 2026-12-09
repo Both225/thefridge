@@ -18,7 +18,7 @@ function Star() {
           onMouseEnter={() => setHoverRating(star)}
           onMouseLeave={() => setHoverRating(0)}
           onClick={() => setRating(star)}
-          stroke="#FACC15"
+          stroke="#FACC22"
           className={`cursor-pointer transition-colors duration-200 ${
             star <= activeRating
               ? "fill-yellow-400 text-yellow-400"
