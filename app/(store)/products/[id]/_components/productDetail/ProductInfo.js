@@ -1,10 +1,12 @@
 import { getProduct } from "@/app/_services/productService";
 
 import Image from "next/image";
-import Badge from "@/app/_components/ui/Badge";
 import BackButton from "./BackButton";
 
-import Star from "./Star";
+import RatingSection from "./RatingSection";
+import StockStatus from "./StockStatus";
+import ProductName from "./ProductName";
+import Description from "./Description";
 
 async function ProductInfo({ params }) {
   const { id } = await params;
@@ -26,26 +28,14 @@ async function ProductInfo({ params }) {
         />
       </div>
       <header className="space-y-2">
-        {stock_quantity > 0 ? (
-          <Badge
-            text={"in stock"}
-            bgColour={"#d0eddb"}
-            textColour={"#145a3acc"}
-          />
-        ) : (
-          <Badge
-            text={"out of stock"}
-            bgColour={"#f8d7da"}
-            textColour={"#842029"}
-          />
-        )}
-        <div className="sm:flex-1">
-          <p className="text-[1.8rem] sm:text-[2rem] font-medium">{name}</p>
-          <p className="text-[1.6rem] sm:text-[1.6rem] font-normal text-weak">
-            {description}
-          </p>
+        <StockStatus quantity={stock_quantity} />
+        <div className="flex flex-col space-y-10">
+          <div>
+            <ProductName productName={name} />
+            <RatingSection />
+          </div>
+          <Description description={description} />
         </div>
-        <Star />
       </header>
       <BackButton />
     </div>

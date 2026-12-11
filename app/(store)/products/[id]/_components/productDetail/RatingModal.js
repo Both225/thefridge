@@ -1,0 +1,74 @@
+import { useState } from "react";
+import { X } from "lucide-react";
+
+import RatingStar from "./RatingStar";
+
+function RatingModal({ onClose, onSubmit }) {
+  const [review, setReview] = useState("");
+  const [rating, setRating] = useState(1);
+
+  function handleSubmit(e) {
+    e.preventDefault();
+
+    if (rating === 0) return;
+
+    onSubmit({ rating, review });
+    onClose();
+  }
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+      onClick={onClose}
+    >
+      <div
+        className="relative w-full max-w-[45rem] rounded-2xl bg-white p-8 shadow-xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Close button */}
+        <button
+          onClick={onClose}
+          className="absolute right-5 top-5 cursor-pointer text-gray-500 hover:text-gray-900"
+        >
+          <X size={22} />
+        </button>
+
+        {/* Title */}
+        <h2 className="text-[] font-semibold text-gray-800">
+          Rate this product
+        </h2>
+
+        <p className="mt-2 text-gray-500">How would you rate our product?</p>
+
+        {/* Rating stars */}
+        <RatingStar disabled={false} />
+
+        {/* Review */}
+        <form onSubmit={handleSubmit}>
+          <label className="mt-6 block font-medium text-gray-700">
+            Write your review
+          </label>
+
+          <textarea
+            value={review}
+            onChange={(e) => setReview(e.target.value)}
+            placeholder="Share your experience with this product..."
+            rows={4}
+            className="mt-2 w-full resize-none rounded-lg border border-gray-300 p-4 outline-none focus:border-primary"
+          />
+
+          {/* Submit */}
+          <button
+            type="submit"
+            disabled={rating === 0}
+            className="mt-5 w-full rounded-lg bg-primary py-3 font-medium text-white transition-colors hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            Submit Review
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+export default RatingModal;
