@@ -7,11 +7,14 @@ import RatingSection from "./RatingSection";
 import StockStatus from "./StockStatus";
 import ProductName from "./ProductName";
 import Description from "./Description";
+import { getReview } from "@/app/_services/product_review/reviewAction";
 
 async function ProductInfo({ params }) {
   const { id } = await params;
 
   const product = await getProduct(id);
+
+  const { review } = await getReview(Number(id));
 
   const { image, stock_quantity, name, description } = product;
 
@@ -32,7 +35,7 @@ async function ProductInfo({ params }) {
         <div className="flex flex-col space-y-10">
           <div>
             <ProductName productName={name} />
-            <RatingSection />
+            <RatingSection review={review} />
           </div>
           <Description description={description} />
         </div>
