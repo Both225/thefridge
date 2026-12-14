@@ -9,6 +9,7 @@ import RatingSection from "./RatingSection";
 import StockStatus from "./StockStatus";
 import ProductName from "./ProductName";
 import Description from "./Description";
+import { calcAverageRating } from "@/app/_util/function";
 
 async function ProductInfo({ params }) {
   const supabase = await createClient();
@@ -21,11 +22,17 @@ async function ProductInfo({ params }) {
 
   const product = await getProduct(id);
 
-  const { review } = await getReview(Number(id));
+  const { reviews } = await getReview(id);
 
   const { image, stock_quantity, name, description } = product;
 
   const userId = user.id;
+
+  const rates = reviews.map((review) => review.rating);
+
+  const ratingAverage = calcAverageRating(rates);
+
+  console.log(ratingAverage);
 
   return (
     <div className="relative space-y-2 sm:flex sm:gap-12 bg-surface rounded-lg shadow-raised py-6 px-6">
@@ -44,7 +51,12 @@ async function ProductInfo({ params }) {
         <div className="flex flex-col space-y-10">
           <div>
             <ProductName productName={name} />
-            <RatingSection review={review} productId={id} userId={userId} />
+            <RatingSection
+              review={reviews}
+              productId={id}
+              userId={userId}
+              ratingAverage={ratingAverage}
+            />
           </div>
           <Description description={description} />
         </div>

@@ -6,17 +6,20 @@ import RatingStar from "./RatingStar";
 import RatingButton from "./RatingButton";
 import RatingModal from "./RatingModal";
 
-function RatingSection({ review, productId, userId }) {
+function RatingSection({ productId, userId, ratingAverage }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const { rating } = review || {};
-
   return (
-    <section className="flex gap-4 items-end leading-none">
-      {!rating ? (
-        <p className="text-[1.4rem] text-weak">no rating</p>
+    <section className="flex flex-col gap-2 leading-none items-start">
+      {!ratingAverage ? (
+        <p className="text-[1.4rem] text-weak">
+          This product doesn&apos;t have any rate yet
+        </p>
       ) : (
-        <RatingStar value={rating} />
+        <div className="gap-4 flex items-end">
+          <RatingStar value={ratingAverage} />
+          <p className="text-[1.4rem]">{ratingAverage}</p>
+        </div>
       )}
       <RatingButton onClick={() => setIsModalOpen(!isModalOpen)} />
       {isModalOpen && (

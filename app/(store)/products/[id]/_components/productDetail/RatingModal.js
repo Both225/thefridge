@@ -48,7 +48,11 @@ function RatingModal({ onClose, productId, userId }) {
         <p className="mt-2 text-gray-500">How would you rate our product?</p>
 
         {/* Rating stars */}
-        <RatingStar disabled={false} onChange={(value) => setRating(value)} />
+        <RatingStar
+          disabled={false}
+          onChange={(value) => setRating(value)}
+          allowHalf={false}
+        />
 
         {/* Review */}
         <form onSubmit={handleSubmit}>
