@@ -1,4 +1,6 @@
 import { getProduct } from "@/app/_services/productService";
+import { getReview } from "@/app/_services/product_review/reviewAction";
+import { createClient } from "@/app/_lib/supabase/server";
 
 import Image from "next/image";
 import BackButton from "./BackButton";
@@ -7,9 +9,14 @@ import RatingSection from "./RatingSection";
 import StockStatus from "./StockStatus";
 import ProductName from "./ProductName";
 import Description from "./Description";
-import { getReview } from "@/app/_services/product_review/reviewAction";
 
 async function ProductInfo({ params }) {
+  const supabase = await createClient();
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
   const { id } = await params;
 
   const product = await getProduct(id);
@@ -17,6 +24,8 @@ async function ProductInfo({ params }) {
   const { review } = await getReview(Number(id));
 
   const { image, stock_quantity, name, description } = product;
+
+  const userId = user.id;
 
   return (
     <div className="relative space-y-2 sm:flex sm:gap-12 bg-surface rounded-lg shadow-raised py-6 px-6">
@@ -35,7 +44,7 @@ async function ProductInfo({ params }) {
         <div className="flex flex-col space-y-10">
           <div>
             <ProductName productName={name} />
-            <RatingSection review={review} />
+            <RatingSection review={review} productId={id} userId={userId} />
           </div>
           <Description description={description} />
         </div>

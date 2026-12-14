@@ -2,17 +2,24 @@ import { useState } from "react";
 import { X } from "lucide-react";
 
 import RatingStar from "./RatingStar";
+import { createReview } from "@/app/_services/product_review/reviewAction";
 
-function RatingModal({ onClose, onSubmit }) {
-  const [review, setReview] = useState("");
-  const [rating, setRating] = useState(1);
+function RatingModal({ onClose, productId, userId }) {
+  const [comment, setComment] = useState("");
+  const [rating, setRating] = useState(0);
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
 
     if (rating === 0) return;
 
-    onSubmit({ rating, review });
+    await createReview({
+      rating,
+      comment,
+      product_id: productId,
+      user_id: userId,
+    });
+    console.log("review submit");
     onClose();
   }
 
@@ -41,7 +48,7 @@ function RatingModal({ onClose, onSubmit }) {
         <p className="mt-2 text-gray-500">How would you rate our product?</p>
 
         {/* Rating stars */}
-        <RatingStar disabled={false} />
+        <RatingStar disabled={false} onChange={(value) => setRating(value)} />
 
         {/* Review */}
         <form onSubmit={handleSubmit}>
@@ -50,8 +57,8 @@ function RatingModal({ onClose, onSubmit }) {
           </label>
 
           <textarea
-            value={review}
-            onChange={(e) => setReview(e.target.value)}
+            value={comment}
+            onChange={(e) => setComment(e.target.value)}
             placeholder="Share your experience with this product..."
             rows={4}
             className="mt-2 w-full resize-none rounded-lg border border-gray-300 p-4 outline-none focus:border-primary"
