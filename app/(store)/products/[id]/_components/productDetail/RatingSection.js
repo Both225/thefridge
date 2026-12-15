@@ -6,8 +6,16 @@ import RatingStar from "./RatingStar";
 import RatingButton from "./RatingButton";
 import RatingModal from "./RatingModal";
 
-function RatingSection({ productId, userId, ratingAverage }) {
+function RatingSection({ productId, userId, ratingAverage, review }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const userIdList = review.map((r) => r.user_id);
+
+  const produceUserRated = review.filter((p) => p.user_id === userId);
+
+  const alreadyRate = userIdList.includes(userId);
+
+  const { rating, comment } = produceUserRated[0];
 
   return (
     <section className="flex flex-col gap-2 leading-none items-start">
@@ -27,6 +35,9 @@ function RatingSection({ productId, userId, ratingAverage }) {
           onClose={() => setIsModalOpen(!isModalOpen)}
           productId={productId}
           userId={userId}
+          rated={alreadyRate}
+          value={rating}
+          comment={comment}
         />
       )}
     </section>

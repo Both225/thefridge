@@ -2,17 +2,31 @@
 
 import { createClient } from "@/app/_lib/supabase/server";
 
-export async function getReview(productId) {
+export async function getReviews(productId) {
   const supabase = await createClient();
 
   const { data: reviews, error } = await supabase
     .from("product_review")
-    .select("rating,comment")
+    .select("rating,comment,user_id")
     .eq("product_id", Number(productId));
 
   if (error) throw error;
 
   return { reviews };
+}
+
+export async function getReview(productId) {
+  const supabase = await createClient();
+
+  const { data: review, error } = await supabase
+    .from("product_review")
+    .select("rating,comment,created_at,user_id")
+    .eq("product_id", productId)
+    .single();
+
+  if (error) throw error;
+
+  return { review };
 }
 
 export async function createReview(review) {
@@ -24,17 +38,4 @@ export async function createReview(review) {
     .select();
 
   if (error) throw error;
-}
-
-export async function getRate(productId) {
-  const supabase = await createClient();
-
-  const { data: rate, error } = await supabase
-    .from("product_review")
-    .select("rating")
-    .eq("product_id", productId);
-
-  if (error) throw error;
-
-  return { rate };
 }

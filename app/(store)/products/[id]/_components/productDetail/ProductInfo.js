@@ -1,5 +1,5 @@
 import { getProduct } from "@/app/_services/productService";
-import { getReview } from "@/app/_services/product_review/reviewAction";
+import { getReviews } from "@/app/_services/product_review/reviewAction";
 import { createClient } from "@/app/_lib/supabase/server";
 
 import Image from "next/image";
@@ -22,7 +22,7 @@ async function ProductInfo({ params }) {
 
   const product = await getProduct(id);
 
-  const { reviews } = await getReview(id);
+  const { reviews } = await getReviews(id);
 
   const { image, stock_quantity, name, description } = product;
 
@@ -31,8 +31,6 @@ async function ProductInfo({ params }) {
   const rates = reviews.map((review) => review.rating);
 
   const ratingAverage = calcAverageRating(rates);
-
-  console.log(ratingAverage);
 
   return (
     <div className="relative space-y-2 sm:flex sm:gap-12 bg-surface rounded-lg shadow-raised py-6 px-6">
