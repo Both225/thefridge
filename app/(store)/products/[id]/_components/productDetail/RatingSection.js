@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+import { Star } from "lucide-react";
+
 import RatingStar from "./RatingStar";
 import RatingButton from "./RatingButton";
 import RatingModal from "./RatingModal";
@@ -18,18 +20,20 @@ function RatingSection({ productId, userId, ratingAverage, review }) {
   const { rating, comment } = produceUserRated[0] || {};
 
   return (
-    <section className="flex flex-col gap-2 leading-none items-start">
+    <section className=" leading-none items-start">
       {!ratingAverage ? (
         <p className="text-[1.4rem] text-weak">
           This product doesn&apos;t have any rate yet
         </p>
       ) : (
-        <div className="gap-4 flex items-end">
-          <RatingStar value={ratingAverage} />
+        <div className="gap-2 flex items-end">
+          {/* <RatingStar value={ratingAverage} /> */}
+          <Star stroke="#FACC15" fill="#FACC15" size={18} />
           <p className="text-[1.4rem]">{ratingAverage}</p>
+          <RatingButton onClick={() => setIsModalOpen(!isModalOpen)} />
         </div>
       )}
-      <RatingButton onClick={() => setIsModalOpen(!isModalOpen)} />
+
       {isModalOpen && (
         <RatingModal
           onClose={() => setIsModalOpen(!isModalOpen)}

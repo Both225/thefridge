@@ -26,7 +26,7 @@ async function ProductInfo({ params }) {
 
   const { image, stock_quantity, name, description } = product;
 
-  const userId = user.id;
+  const userId = user?.id;
 
   const rates = reviews.map((review) => review.rating);
 

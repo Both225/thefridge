@@ -4,7 +4,7 @@ function RatingButton({ onClick }) {
       onClick={onClick}
       className="text-[1.4rem] text-primary underline cursor-pointer"
     >
-      rate
+      rate?
     </button>
   );
 }
