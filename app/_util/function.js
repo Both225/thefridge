@@ -5,3 +5,12 @@ export function calcAverageRating(rates) {
 
   return total / rates.length;
 }
+
+export function formatDate(date) {
+  return new Date(date).toLocaleString("en-GB", {
+    timeZone: "Asia/Phnom_Penh",
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+  });
+}
