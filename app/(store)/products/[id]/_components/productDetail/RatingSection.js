@@ -4,7 +4,6 @@ import { useState } from "react";
 
 import { Star } from "lucide-react";
 
-import RatingStar from "./RatingStar";
 import RatingButton from "./RatingButton";
 import RatingModal from "./RatingModal";
 
@@ -22,12 +21,14 @@ function RatingSection({ productId, userId, ratingAverage, review }) {
   return (
     <section className=" leading-none items-start">
       {!ratingAverage ? (
-        <p className="text-[1.4rem] text-weak">
-          This product doesn&apos;t have any rate yet
-        </p>
+        <div>
+          <p className="text-[1.4rem] text-weak">
+            This product doesn&apos;t have any rate yet
+          </p>
+          <RatingButton onClick={() => setIsModalOpen(!isModalOpen)} />
+        </div>
       ) : (
         <div className="gap-2 flex items-end">
-          {/* <RatingStar value={ratingAverage} /> */}
           <Star stroke="#FACC15" fill="#FACC15" size={18} />
           <p className="text-[1.4rem]">{ratingAverage}</p>
           <RatingButton onClick={() => setIsModalOpen(!isModalOpen)} />

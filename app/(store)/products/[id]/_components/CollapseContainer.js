@@ -1,8 +1,7 @@
 import Collapse from "@/app/_components/ui/Collapse";
-import { getComments } from "@/app/_services/product_review/reviewAction";
-import { formatDate } from "@/app/_util/function";
+import CommentContainer from "./comments/CommentContainer";
 
-function CollapseContainer() {
+function CollapseContainer({ params }) {
   return (
     <div>
       <Collapse title={"Delivery"}>
@@ -26,50 +25,10 @@ function CollapseContainer() {
         </p>
       </Collapse>
       <Collapse title={"Comment on product"}>
-        <CommentContainer />
+        <CommentContainer params={params} />
       </Collapse>
     </div>
   );
 }
 
 export default CollapseContainer;
-
-async function CommentContainer() {
-  const { comments } = await getComments();
-
-  console.log(comments);
-
-  return (
-    <div className="bg-surface sm:px-8 sm:py-6 rounded-lg shadow-raised">
-      <CommentList comments={comments} />
-    </div>
-  );
-}
-
-function CommentList({ comments }) {
-  return (
-    <ul className="space-y-4">
-      {comments.map((comment) => (
-        <CommentItem key={comment.id} review={comment} />
-      ))}
-    </ul>
-  );
-}
-
-function CommentItem({ review }) {
-  const {
-    created_at: createdAt,
-    comment,
-    user_id: { name },
-  } = review;
-
-  return (
-    <li className="space-y-4">
-      <div>
-        <p className="font-medium">{name}</p>
-        <p className="text-[1.3rem] text-weak">{formatDate(createdAt)}</p>
-      </div>
-      <p className="text-[1.4rem]">{comment}</p>
-    </li>
-  );
-}

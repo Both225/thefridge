@@ -40,12 +40,13 @@ export async function createReview(review) {
   if (error) throw error;
 }
 
-export async function getComments() {
+export async function getComments(productId) {
   const supabase = await createClient();
 
   const { data: comments, error } = await supabase
     .from("product_review")
     .select("id,created_at,comment,user_id(name)")
+    .eq("product_id", Number(productId))
     .order("created_at", { ascending: false });
 
   if (error) throw error;

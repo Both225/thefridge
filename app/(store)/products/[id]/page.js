@@ -34,7 +34,7 @@ async function ProductDetailContent({ params }) {
         <AddButton params={params} />
       </Suspense>
 
-      <CollapseContainer />
+      <CollapseContainer params={params} />
 
       <Suspense fallback={<Loading />}>
         <ProductSection title={"You may also like"} />
