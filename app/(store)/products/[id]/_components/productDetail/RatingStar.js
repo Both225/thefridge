@@ -4,7 +4,7 @@ function RatingStar({ value, disabled = true, onChange, allowHalf = true }) {
   return (
     <Rate
       disabled={disabled}
-      defaultValue={value}
+      value={value}
       onChange={onChange}
       allowHalf={allowHalf}
     />

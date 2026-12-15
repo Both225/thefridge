@@ -15,7 +15,7 @@ function RatingSection({ productId, userId, ratingAverage, review }) {
 
   const alreadyRate = userIdList.includes(userId);
 
-  const { rating, comment } = produceUserRated[0];
+  const { rating, comment } = produceUserRated[0] || {};
 
   return (
     <section className="flex flex-col gap-2 leading-none items-start">
