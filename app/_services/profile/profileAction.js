@@ -11,7 +11,7 @@ export async function getProfile(id) {
 
   const { data: profile, error } = await supabase
     .from("profiles")
-    .select("full_name,phone_number")
+    .select("name,phone_number,address")
     .eq("id", id)
     .single();
 

@@ -1,10 +1,22 @@
+"use client";
+import { useState } from "react";
+
 import IconButton from "@/app/_components/ui/IconButton";
 
-function EditSection() {
+import EditModal from "./EditModal";
+
+function EditSection({ profile, id }) {
+  const [isEdit, setIsEdit] = useState(false);
+
   return (
     <div className="flex gap-4">
-      <IconButton iconName="pencil" size="sm" />
-      <p>Edit</p>
+      <div className="flex gap-4" onClick={() => setIsEdit(!isEdit)}>
+        <IconButton iconName="pencil" size="sm" />
+        <p>Edit</p>
+      </div>
+      {isEdit && (
+        <EditModal onClose={() => setIsEdit(false)} profile={profile} id={id} />
+      )}
     </div>
   );
 }

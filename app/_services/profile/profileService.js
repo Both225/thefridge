@@ -1,14 +1,13 @@
 import { createClient } from "@/app/_lib/supabase/client";
 
-export async function getProfile() {
+export async function updateProfile({ userId, newProfile }) {
   const supabase = createClient();
 
-  const { data: profile, error } = await supabase
+  const { data, error } = await supabase
     .from("profiles")
-    .select("name,phone_number")
-    .single();
+    .update(newProfile)
+    .eq("id", userId)
+    .select();
 
   if (error) throw error;
-
-  return { profile };
 }

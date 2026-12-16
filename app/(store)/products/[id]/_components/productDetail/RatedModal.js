@@ -48,9 +48,7 @@ function RatedModal({ onClose, value, comment, productId, userId }) {
         </button>
 
         {/* Title */}
-        <h2 className="text-[] font-semibold text-gray-800">
-          Product already rated
-        </h2>
+        <h2 className=" font-semibold text-gray-800">Product already rated</h2>
 
         <p className="mt-2 text-gray-500">
           You have already rated this product
