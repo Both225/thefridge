@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Menu, X, ChevronRight } from "lucide-react";
+import { logout } from "@/app/_lib/action";
 
 const navigationItems = [
   { label: "Home", href: "/" },
@@ -142,24 +143,12 @@ export default function MenuMobile() {
               </Link>
             </li>
             <li>
-              <Link
-                href={"order"}
-                onClick={closeSidebar}
+              <button
+                onClick={() => logout()}
                 className="flex items-center justify-between rounded-lg px-4 py-3 text-[1.6rem] transition-colors hover:bg-[#145A3A]/10 hover:text-[#145A3A]"
               >
-                Delivery
-                <ChevronRight size={18} />
-              </Link>
-            </li>
-            <li>
-              <Link
-                href={"order"}
-                onClick={closeSidebar}
-                className="flex items-center justify-between rounded-lg px-4 py-3 text-[1.6rem] transition-colors hover:bg-[#145A3A]/10 hover:text-[#145A3A]"
-              >
-                Help & Contact
-                <ChevronRight size={18} />
-              </Link>
+                Log out
+              </button>
             </li>
           </ul>
         </nav>
