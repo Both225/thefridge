@@ -11,11 +11,21 @@ export async function getProfile(id) {
 
   const { data: profile, error } = await supabase
     .from("profiles")
-    .select("name,phone_number,address")
+    .select("name,phone_number,address,avatar_url")
     .eq("id", id)
     .single();
 
   if (error) throw error;
 
-  return { profile };
+  let avatarPublicUrl = null;
+
+  if (profile.avatar_url) {
+    const { data } = supabase.storage
+      .from("avatars")
+      .getPublicUrl(profile.avatar_url);
+
+    avatarPublicUrl = data.publicUrl;
+  }
+
+  return { profile: { ...profile, avatar_url: avatarPublicUrl } };
 }
