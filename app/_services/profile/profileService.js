@@ -25,3 +25,41 @@ export async function getProfile(userId) {
 
   return { profile };
 }
+
+export async function uploadAvatar(file, userId) {
+  const supabase = createClient();
+
+  const fileExt = file.name.split(".").pop();
+
+  const filePath = `${userId}/avatars.${fileExt}`;
+
+  const { data, error } = await supabase.storage
+    .from("avatars")
+    .upload(filePath, file, {
+      upsert: true,
+      contentType: file.type,
+    });
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return data.path;
+}
+
+export async function updateAvatar(file, userId) {
+  const supabase = createClient();
+
+  const filePath = await uploadAvatar(file, userId);
+
+  const { error } = await supabase
+    .from("profiles")
+    .update({
+      avatar_url: filePath,
+    })
+    .eq("id", userId);
+
+  if (error) {
+    throw new Error(error.message);
+  }
+}
