@@ -40,7 +40,7 @@ function CheckoutForm({ id, address, totalPrice, items, userId }) {
 
   useEffect(() => {
     async function fetchProfile() {
-      const { profile } = await getProfile();
+      const { profile } = await getProfile(userId);
 
       const { name, phone_number } = profile;
 

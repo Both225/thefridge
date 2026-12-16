@@ -11,3 +11,17 @@ export async function updateProfile({ userId, newProfile }) {
 
   if (error) throw error;
 }
+
+export async function getProfile(userId) {
+  const supabase = createClient();
+
+  const { data: profile, error } = await supabase
+    .from("profiles")
+    .select("name, phone_number")
+    .eq("id", userId)
+    .single();
+
+  if (error) throw error;
+
+  return { profile };
+}
