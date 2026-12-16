@@ -49,6 +49,9 @@ const cartSlice = createSlice({
         item.quantity -= 1;
       }
     },
+    clearCart: (state) => {
+      state.cart = [];
+    },
   },
 });
 
@@ -58,5 +61,6 @@ export const {
   deleteCartItem,
   increaseItem,
   decreaseItem,
+  clearCart,
 } = cartSlice.actions;
 export default cartSlice.reducer;

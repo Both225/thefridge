@@ -109,16 +109,6 @@ export default function MenuMobile() {
             </li>
             <li>
               <Link
-                href={"/my-order"}
-                onClick={closeSidebar}
-                className="flex items-center justify-between rounded-lg px-4 py-3 text-[1.6rem] transition-colors hover:bg-[#145A3A]/10 hover:text-[#145A3A]"
-              >
-                My order
-                <ChevronRight size={18} />
-              </Link>
-            </li>
-            <li>
-              <Link
                 href={"/cart"}
                 onClick={closeSidebar}
                 className="flex items-center justify-between rounded-lg px-4 py-3 text-[1.6rem] transition-colors hover:bg-[#145A3A]/10 hover:text-[#145A3A]"
@@ -127,9 +117,18 @@ export default function MenuMobile() {
                 <ChevronRight size={18} />
               </Link>
             </li>
+            <li>
+              <Link
+                href={"/my-order"}
+                onClick={closeSidebar}
+                className="flex items-center justify-between rounded-lg px-4 py-3 text-[1.6rem] transition-colors hover:bg-[#145A3A]/10 hover:text-[#145A3A]"
+              >
+                My order
+                <ChevronRight size={18} />
+              </Link>
+            </li>
           </ul>
         </nav>
-
         <nav className="px-4 mt-2">
           <ul>
             <li>

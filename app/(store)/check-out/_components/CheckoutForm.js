@@ -9,9 +9,13 @@ import { Switch } from "antd";
 import { useForm } from "react-hook-form";
 import { createOrder } from "@/app/_services/orders/ordersAction";
 import { createOrderItem } from "@/app/_services/orderItem/orderItemAction";
+import { useDispatch } from "react-redux";
+import { clearCart } from "@/app/_redux/features/cartSlice";
 
 function CheckoutForm({ id, address, totalPrice, items, userId }) {
   const router = useRouter();
+
+  const dispatch = useDispatch();
 
   const [isSwitch, setIsSwitch] = useState(false);
 
@@ -34,6 +38,7 @@ function CheckoutForm({ id, address, totalPrice, items, userId }) {
     });
 
     await createOrderItem({ orderId, items });
+    dispatch(clearCart());
 
     router.push("/complete");
   }

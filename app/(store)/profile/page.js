@@ -6,6 +6,7 @@ import { createClient } from "@/app/_lib/supabase/server";
 import { connection } from "next/server";
 import { getProfile } from "@/app/_services/profile/profileAction";
 import { Suspense } from "react";
+import { redirect } from "next/navigation";
 
 async function ProfilePage() {
   return (
@@ -25,6 +26,10 @@ async function ProfileContent() {
   const {
     data: { user },
   } = await supabase.auth.getUser();
+
+  if (!user) {
+    redirect("/login");
+  }
 
   const { id } = user;
 

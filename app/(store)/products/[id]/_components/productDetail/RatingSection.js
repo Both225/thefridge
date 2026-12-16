@@ -25,7 +25,10 @@ function RatingSection({ productId, userId, ratingAverage, review }) {
           <p className="text-[1.4rem] text-weak">
             This product doesn&apos;t have any rate yet
           </p>
-          <RatingButton onClick={() => setIsModalOpen(!isModalOpen)} />
+          <RatingButton
+            onClick={() => setIsModalOpen(!isModalOpen)}
+            isAuth={userId}
+          />
         </div>
       ) : (
         <div className="gap-2 flex items-end">

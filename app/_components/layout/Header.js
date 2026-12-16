@@ -17,7 +17,8 @@ async function Header() {
     <div className="bg-primary w-full flex justify-between items-center p-4 sm:px-[3.2rem] text-white">
       <MenuMobile />
       <Logo />
-      <div className="space-x-2 flex gap-4 items-center">
+      <div className="space-x-2 flex gap-4 items-end">
+        <HeaderSearch />
         <Link href={"/cart"}>
           <IconButton
             iconName="cart"
@@ -25,7 +26,6 @@ async function Header() {
             className="border-none text-white"
           />
         </Link>
-        <HeaderSearch />
         <Suspense>
           <ProfileImage />
         </Suspense>

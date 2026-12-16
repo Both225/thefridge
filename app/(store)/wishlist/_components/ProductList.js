@@ -11,7 +11,7 @@ function ProductList() {
       <div
         className={`flex items-center justify-center font-medium text-stroke-strong ${products.length === 0 ? "h-[60vh]" : ""}`}
       >
-        You don&apos;t have any items in cart
+        You don&apos;t have wishlist items
       </div>
     );
 

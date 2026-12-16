@@ -15,7 +15,7 @@ function OrderedContainer() {
     format(new Date(), "yyyy-MM-dd"),
   );
   const [orders, setOrders] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     async function fetchOrders() {
@@ -34,13 +34,21 @@ function OrderedContainer() {
     fetchOrders();
   }, [selectedDate]);
 
+  if (loading) return <Loading />;
+
   return (
     <main className="space-y-4">
       {selectedDate && (
         <OrderCalendar value={selectedDate} onDateChange={setSelectedDate} />
       )}
 
-      {loading ? <Loading /> : <OrderedList orders={orders} />}
+      {orders.length === 0 ? (
+        <p className="flex mt-20 text-[2rem] justify-center h-full">
+          You don&apos;t have orders in this date
+        </p>
+      ) : (
+        <OrderedList orders={orders} />
+      )}
     </main>
   );
 }
